@@ -1,1 +1,7 @@
-streamlit\npandas\nnumpy\nscikit-learn\njoblib\n
+
+streamlit
+pandas
+numpy
+scikit-learn
+joblib
+plotly
