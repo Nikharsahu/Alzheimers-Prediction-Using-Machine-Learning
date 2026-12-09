@@ -612,26 +612,84 @@ elif selected_page == "Prediction Lab":
             st.dataframe(result["input"],use_container_width=True)
         st.caption("The score is a model output for this dataset and is not an individual's probability of having Alzheimer's disease.")
 
+
 # ----------------------------- DATA EXPLORER -----------------------------
 elif selected_page == "Data Explorer":
-    page_title("Data explorer", "Filter, inspect and export rows from the original dataset.")
-    if data is None: st.error("Original dataset is missing."); st.stop()
-    filtered=data.copy()
-    c1,c2,c3=st.columns(3)
-    if "Diagnosis" in filtered:
-        chosen=c1.multiselect("Diagnosis label",sorted(filtered["Diagnosis"].dropna().unique().tolist()),default=sorted(filtered["Diagnosis"].dropna().unique().tolist()))
-        filtered=filtered[filtered["Diagnosis"].isin(chosen)]
-    if "Age" in filtered:
-        lo,hi=int(filtered["Age"].min()),int(filtered["Age"].max())
-        age_range=c2.slider("Age range",(lo,hi),(lo,hi))
-        filtered=filtered[filtered["Age"].between(age_range[0],age_range[1])]
-    if "Gender" in filtered:
-        genders=c3.multiselect("Gender code",sorted(filtered["Gender"].dropna().unique().tolist()),default=sorted(filtered["Gender"].dropna().unique().tolist()))
-        filtered=filtered[filtered["Gender"].isin(genders)]
-    st.metric("Records after filters",f"{len(filtered):,}")
-    st.dataframe(filtered,use_container_width=True,height=460)
-    st.download_button("Download filtered data (CSV)",filtered.to_csv(index=False).encode("utf-8"),"alzheimers_filtered_data.csv","text/csv")
-    st.caption("The confidential DoctorInCharge field is present in the source file; avoid sharing identifiable or confidential information.")
+
+    page_title(
+        "Data explorer",
+        "Filter, inspect and export rows from the original dataset."
+    )
+
+    if data is None:
+        st.error("Original dataset is missing.")
+        st.stop()
+
+    filtered = data.copy()
+
+    c1, c2, c3 = st.columns(3)
+
+    if "Diagnosis" in filtered.columns:
+        diagnosis_options = sorted(
+            filtered["Diagnosis"].dropna().unique().tolist()
+        )
+
+        chosen = c1.multiselect(
+            "Diagnosis label",
+            diagnosis_options,
+            default=diagnosis_options
+        )
+
+        filtered = filtered[filtered["Diagnosis"].isin(chosen)]
+
+    if "Age" in filtered.columns and not filtered.empty:
+        lo = int(filtered["Age"].min())
+        hi = int(filtered["Age"].max())
+
+        age_range = c2.slider(
+            "Age range",
+            min_value=lo,
+            max_value=hi,
+            value=(lo, hi),
+            step=1
+        )
+
+        filtered = filtered[
+            filtered["Age"].between(age_range[0], age_range[1])
+        ]
+
+    if "Gender" in filtered.columns:
+        gender_options = sorted(
+            filtered["Gender"].dropna().unique().tolist()
+        )
+
+        genders = c3.multiselect(
+            "Gender code",
+            gender_options,
+            default=gender_options
+        )
+
+        filtered = filtered[filtered["Gender"].isin(genders)]
+
+    st.metric("Records after filters", f"{len(filtered):,}")
+
+    st.dataframe(
+        filtered,
+        use_container_width=True,
+        height=460
+    )
+
+    st.download_button(
+        "Download filtered data (CSV)",
+        filtered.to_csv(index=False).encode("utf-8"),
+        "alzheimers_filtered_data.csv",
+        "text/csv"
+    )
+
+    st.caption(
+        "The confidential DoctorInCharge field is present in the source file; "
+        "avoid sharing identifiable or confidential information."
+    )
 
 # ----------------------------- PROJECT NOTES -----------------------------
 elif selected_page == "Project Notes":
