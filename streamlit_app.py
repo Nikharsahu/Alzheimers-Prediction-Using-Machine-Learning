@@ -25,113 +25,541 @@ FEATURES_PATH = BASE / "alzheimers_model_features.txt"
 RESULTS_PATH = BASE / "alzheimers_model_comparison.csv"
 METADATA_PATH = BASE / "alzheimers_model_metadata.json"
 
+
 # ----------------------------- DESIGN SYSTEM -----------------------------
+
 st.markdown("""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-:root { --ink:#17263c; --muted:#68788d; --line:#e6edf4; --panel:#ffffff; --canvas:#f5f8fc; --teal:#0d9488; --blue:#315bce; }
-html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
-.stApp { background:linear-gradient(180deg,#f7faff 0%,#f3f7fb 100%); color:var(--ink); }
-.block-container { max-width:1500px; padding-top:1.35rem; padding-bottom:3rem; }
-[data-testid="stSidebar"] { background:#101f35; }
-[data-testid="stSidebar"] * { color:#eaf1fb !important; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:.48rem .65rem; border-radius:9px; }
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover { background:#1d3555; }
-.brand {display:flex;align-items:center;gap:12px;margin:0 0 1.25rem 0;}
-.brand-mark {width:45px;height:45px;border-radius:14px;background:linear-gradient(135deg,#0d9488,#315bce);display:flex;align-items:center;justify-content:center;font-size:23px;box-shadow:0 8px 20px #0d948833;}
-.brand-name {font:800 1.12rem Manrope,sans-serif;color:#fff;letter-spacing:-.03em;}
-.brand-sub {font-size:.72rem;color:#9fb0c8 !important;margin-top:2px;}
-.hero {background:linear-gradient(115deg,#10243f 0%,#173d60 55%,#176c78 100%);border-radius:22px;padding:1.7rem 2rem;color:white;box-shadow:0 16px 36px #18395720;margin-bottom:1.2rem;position:relative;overflow:hidden;}
-.hero:after {content:' ';position:absolute;width:260px;height:260px;border:1px solid #ffffff20;border-radius:50%;right:-70px;top:-130px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;}
-.hero-kicker {text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;color:#9ce8df;font-weight:700;}
-.hero h1 {font:800 clamp(1.55rem,3vw,2.35rem) Manrope,sans-serif;color:#fff;margin:.35rem 0 .5rem 0;letter-spacing:-.04em;}
-.hero p {color:#d4e3ef;margin:0;max-width:760px;font-size:.96rem;}
-.page-heading {font:800 1.35rem Manrope,sans-serif;letter-spacing:-.03em;color:#17263c;margin:.25rem 0 .15rem;}
-.page-sub {color:#68788d;font-size:.9rem;margin-bottom:1.05rem;}
-div[data-testid="stMetric"] {background:#fff;border:1px solid #e7edf4;border-radius:15px;padding:1rem 1.05rem;box-shadow:0 5px 18px #233d5b08;}
-div[data-testid="stMetricLabel"] {color:#6c7d91;font-weight:600;}
-div[data-testid="stMetricValue"] {color:#17263c;font-family:Manrope,sans-serif;font-weight:800;}
-div[data-testid="stPlotlyChart"], div[data-testid="stDataFrame"] {background:#fff;border:1px solid #e7edf4;border-radius:15px;padding:.35rem;box-shadow:0 5px 18px #233d5b08;}
-div[data-testid="stTabs"] button {font-weight:650;}
-.stButton button, .stDownloadButton button, [data-testid="stFormSubmitButton"] button {border-radius:10px;font-weight:700;min-height:2.65rem;}
-.stButton button[kind="primary"], [data-testid="stFormSubmitButton"] button[kind="primary"] {background:linear-gradient(100deg,#0d9488,#315bce);border:0;}
-.note {background:#edf7f7;border:1px solid #cfe9e7;border-radius:12px;padding:.85rem 1rem;color:#285b60;font-size:.86rem;}
-.warning-note {background:#fff8e8;border:1px solid #f4e3b8;border-radius:12px;padding:.85rem 1rem;color:#74551a;font-size:.86rem;}
-.small-muted {color:#718198;font-size:.78rem;}
-hr {border-color:#e7edf4;}
-@media(max-width:760px){
- .block-container{padding:.8rem .7rem 2rem;}
- .hero{padding:1.2rem;border-radius:16px;}
- .hero p{font-size:.86rem;}
- div[data-testid="stHorizontalBlock"]{gap:.55rem;}
+
+:root {
+    --ink: #17263c;
+    --muted: #52647a;
+    --line: #e6edf4;
+    --panel: #ffffff;
+    --canvas: #f5f8fc;
+    --teal: #0d9488;
+    --blue: #315bce;
+}
+
+/* GLOBAL */
+html, body, [class*="css"] {
+    font-family: 'DM Sans', sans-serif;
+}
+
+.stApp {
+    background: linear-gradient(180deg, #f7faff 0%, #f3f7fb 100%);
+    color: var(--ink);
+}
+
+.block-container {
+    max-width: 1500px;
+    padding-top: 1.35rem;
+    padding-bottom: 3rem;
+}
+
+/* SIDEBAR */
+[data-testid="stSidebar"] {
+    background: #101f35;
+}
+
+[data-testid="stSidebar"] * {
+    color: #eaf1fb !important;
+    opacity: 1 !important;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    padding: .48rem .65rem;
+    border-radius: 9px;
+}
+
+[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
+    background: #1d3555;
+}
+
+/* BRAND */
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 1.25rem 0;
+}
+
+.brand-mark {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #0d9488, #315bce);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    box-shadow: 0 8px 20px #0d948833;
+}
+
+.brand-name {
+    font: 800 1.12rem Manrope, sans-serif;
+    color: #fff;
+    letter-spacing: -.03em;
+}
+
+.brand-sub {
+    font-size: .72rem;
+    color: #9fb0c8 !important;
+    margin-top: 2px;
+}
+
+/* HERO */
+.hero {
+    background: linear-gradient(115deg, #10243f 0%, #173d60 55%, #176c78 100%);
+    border-radius: 22px;
+    padding: 1.7rem 2rem;
+    color: white;
+    box-shadow: 0 16px 36px #18395720;
+    margin-bottom: 1.2rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero:after {
+    content: ' ';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid #ffffff20;
+    border-radius: 50%;
+    right: -70px;
+    top: -130px;
+    box-shadow: 0 0 0 28px #ffffff08, 0 0 0 58px #ffffff06;
+}
+
+.hero-kicker {
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    font-size: .7rem;
+    color: #9ce8df;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font: 800 clamp(1.55rem, 3vw, 2.35rem) Manrope, sans-serif;
+    color: #fff;
+    margin: .35rem 0 .5rem 0;
+    letter-spacing: -.04em;
+}
+
+.hero p {
+    color: #d4e3ef;
+    margin: 0;
+    max-width: 760px;
+    font-size: .96rem;
+}
+
+/* PAGE HEADINGS */
+.page-heading {
+    font: 800 1.35rem Manrope, sans-serif;
+    letter-spacing: -.03em;
+    color: #17263c;
+    margin: .25rem 0 .15rem;
+}
+
+.page-sub {
+    color: #52647a !important;
+    font-size: .9rem;
+    margin-bottom: 1.05rem;
+}
+
+/* METRIC CARDS */
+div[data-testid="stMetric"] {
+    background: #ffffff;
+    border: 1px solid #e7edf4;
+    border-radius: 15px;
+    padding: 1rem 1.05rem;
+    box-shadow: 0 5px 18px #233d5b08;
+}
+
+div[data-testid="stMetricLabel"],
+div[data-testid="stMetricLabel"] p,
+[data-testid="stMetricLabel"] label {
+    color: #52647a !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+div[data-testid="stMetricValue"],
+div[data-testid="stMetricValue"] > div {
+    color: #17263c !important;
+    opacity: 1 !important;
+    font-family: Manrope, sans-serif;
+    font-weight: 800 !important;
+}
+
+div[data-testid="stMetricDelta"] {
+    opacity: 1 !important;
+}
+
+/* GENERAL WIDGET LABELS */
+.stApp [data-testid="stWidgetLabel"],
+.stApp [data-testid="stWidgetLabel"] p,
+.stApp .stSelectbox label,
+.stApp .stMultiSelect label,
+.stApp .stSlider label,
+.stApp .stNumberInput label,
+.stApp .stTextInput label,
+.stApp .stRadio label,
+.stApp .stCheckbox label,
+.stApp .stDateInput label,
+.stApp .stTextArea label {
+    color: #34465d !important;
+    opacity: 1 !important;
+    font-weight: 600 !important;
+}
+
+/* INPUT FIELDS */
+.stApp input,
+.stApp textarea {
+    color: #17263c !important;
+    opacity: 1 !important;
+}
+
+.stApp input::placeholder,
+.stApp textarea::placeholder {
+    color: #8795a7 !important;
+    opacity: 1 !important;
+}
+
+/* SELECT BOX */
+.stApp [data-baseweb="select"] {
+    color: #17263c !important;
+}
+
+.stApp [data-baseweb="select"] * {
+    opacity: 1;
+}
+
+/* CAPTIONS AND MARKDOWN */
+[data-testid="stCaptionContainer"],
+[data-testid="stCaptionContainer"] p {
+    color: #68788d !important;
+    opacity: 1 !important;
+}
+
+.stMarkdown p {
+    color: #34465d;
+    opacity: 1;
+}
+
+/* TABS */
+.stTabs [data-baseweb="tab"] {
+    color: #52647a !important;
+    font-weight: 650 !important;
+    opacity: 1 !important;
+}
+
+.stTabs [aria-selected="true"] {
+    color: #0d9488 !important;
+    font-weight: 700 !important;
+}
+
+.stTabs [data-baseweb="tab-highlight"] {
+    background-color: #0d9488 !important;
+}
+
+/* CHARTS AND TABLES */
+div[data-testid="stPlotlyChart"],
+div[data-testid="stDataFrame"] {
+    background: #ffffff;
+    border: 1px solid #e7edf4;
+    border-radius: 15px;
+    padding: .35rem;
+    box-shadow: 0 5px 18px #233d5b08;
+}
+
+/* DATAFRAME */
+[data-testid="stDataFrame"] {
+    color: #17263c !important;
+}
+
+/* BUTTONS */
+.stButton button,
+.stDownloadButton button,
+[data-testid="stFormSubmitButton"] button {
+    border-radius: 10px;
+    font-weight: 700;
+    min-height: 2.65rem;
+}
+
+.stButton button[kind="primary"],
+[data-testid="stFormSubmitButton"] button[kind="primary"] {
+    background: linear-gradient(100deg, #0d9488, #315bce);
+    border: 0;
+}
+
+/* NOTES */
+.note {
+    background: #edf7f7;
+    border: 1px solid #cfe9e7;
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    color: #285b60;
+    font-size: .86rem;
+}
+
+.warning-note {
+    background: #fff8e8;
+    border: 1px solid #f4e3b8;
+    border-radius: 12px;
+    padding: .85rem 1rem;
+    color: #74551a;
+    font-size: .86rem;
+}
+
+.small-muted {
+    color: #52647a !important;
+    font-size: .78rem;
+    opacity: 1 !important;
+}
+
+hr {
+    border-color: #e7edf4;
+}
+
+/* RESPONSIVE DESIGN */
+@media(max-width: 760px) {
+    .block-container {
+        padding: .8rem .7rem 2rem;
+    }
+
+    .hero {
+        padding: 1.2rem;
+        border-radius: 16px;
+    }
+
+    .hero p {
+        font-size: .86rem;
+    }
+
+    div[data-testid="stHorizontalBlock"] {
+        gap: .55rem;
+    }
 }
 </style>
 """, unsafe_allow_html=True)
 
+
+# ----------------------------- CHART SETTINGS -----------------------------
+
 PLOT_TEMPLATE = "plotly_white"
-COLOR_SEQUENCE = ["#315bce", "#0d9488", "#f0a34a", "#8b6bd6", "#d66b82", "#5d7898"]
+
+COLOR_SEQUENCE = [
+    "#315bce",
+    "#0d9488",
+    "#f0a34a",
+    "#8b6bd6",
+    "#d66b82",
+    "#5d7898"
+]
+
+
+# ----------------------------- PAGE TITLE -----------------------------
 
 def page_title(title, subtitle):
-    st.markdown(f'<div class="page-heading">{title}</div><div class="page-sub">{subtitle}</div>', unsafe_allow_html=True)
+    st.markdown(
+        f'<div class="page-heading">{title}</div>'
+        f'<div class="page-sub">{subtitle}</div>',
+        unsafe_allow_html=True
+    )
+
+
+# ----------------------------- CHART STYLING -----------------------------
 
 def chart_style(fig, height=360):
     fig.update_layout(
-        template=PLOT_TEMPLATE, height=height, margin=dict(l=18, r=18, t=55, b=18),
-        font=dict(family="DM Sans, sans-serif", color="#34465d"),
-        title=dict(font=dict(family="Manrope, sans-serif", size=16, color="#17263c")),
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
-        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        template=PLOT_TEMPLATE,
+        height=height,
+        margin=dict(l=18, r=18, t=55, b=18),
+        font=dict(
+            family="DM Sans, sans-serif",
+            color="#34465d"
+        ),
+        title=dict(
+            font=dict(
+                family="Manrope, sans-serif",
+                size=16,
+                color="#17263c"
+            )
+        ),
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        legend=dict(
+            orientation="h",
+            yanchor="bottom",
+            y=1.02,
+            xanchor="right",
+            x=1
+        )
     )
-    fig.update_xaxes(showgrid=False, zeroline=False)
-    fig.update_yaxes(gridcolor="#edf1f6", zeroline=False)
+
+    fig.update_xaxes(
+        showgrid=False,
+        zeroline=False
+    )
+
+    fig.update_yaxes(
+        gridcolor="#edf1f6",
+        zeroline=False
+    )
+
     return fig
+
+
+# ----------------------------- DATA LOADING -----------------------------
 
 @st.cache_data(show_spinner=False)
 def load_csv(path):
     return pd.read_csv(path)
 
+
 @st.cache_resource(show_spinner=False)
 def load_model(path, modified):
     return joblib.load(path)
 
+
+# ----------------------------- LOAD MODEL ARTIFACTS -----------------------------
+
 def load_artifacts():
+
     model, features, metadata, error = None, [], {}, None
+
     try:
         if not MODEL_PATH.exists() or not FEATURES_PATH.exists():
-            raise FileNotFoundError("Model or feature-list file is missing.")
-        model = load_model(str(MODEL_PATH), MODEL_PATH.stat().st_mtime)
-        features = [x.strip() for x in FEATURES_PATH.read_text(encoding="utf-8").splitlines() if x.strip()]
+            raise FileNotFoundError(
+                "Model or feature-list file is missing."
+            )
+
+        model = load_model(
+            str(MODEL_PATH),
+            MODEL_PATH.stat().st_mtime
+        )
+
+        features = [
+            x.strip()
+            for x in FEATURES_PATH.read_text(
+                encoding="utf-8"
+            ).splitlines()
+            if x.strip()
+        ]
+
         if not features:
             raise ValueError("Feature list is empty.")
+
         if len(features) != len(set(features)):
             raise ValueError("Feature list contains duplicate names.")
+
         if getattr(model, "n_features_in_", len(features)) != len(features):
-            raise ValueError(f"Model expects {getattr(model, 'n_features_in_', '?')} features, but the feature file contains {len(features)}.")
+            raise ValueError(
+                f"Model expects {getattr(model, 'n_features_in_', '?')} "
+                f"features, but the feature file contains {len(features)}."
+            )
+
         if hasattr(model, "feature_names_in_") and list(model.feature_names_in_) != features:
-            raise ValueError("Model feature order does not match the feature-list file.")
+            raise ValueError(
+                "Model feature order does not match the feature-list file."
+            )
+
         if METADATA_PATH.exists():
-            metadata = json.loads(METADATA_PATH.read_text(encoding="utf-8"))
+            metadata = json.loads(
+                METADATA_PATH.read_text(encoding="utf-8")
+            )
+
             if metadata.get("feature_columns") and metadata["feature_columns"] != features:
-                raise ValueError("Model metadata and feature-list file do not match.")
+                raise ValueError(
+                    "Model metadata and feature-list file do not match."
+                )
+
     except Exception as exc:
         error = str(exc)
         model, features = None, []
+
     return model, features, metadata, error
 
-def metric_row(items):
-    cols = st.columns(len(items))
-    for col, (label, value, help_text) in zip(cols, items):
-        col.metric(label, value, help=help_text)
 
-def make_prediction_row(values, age, bmi, gender, ethnicity, education, feature_columns):
+# ----------------------------- METRIC ROW -----------------------------
+
+def metric_row(items):
+
+    cols = st.columns(len(items))
+
+    for col, (label, value, help_text) in zip(cols, items):
+        col.metric(
+            label,
+            value,
+            help=help_text
+        )
+
+
+# ----------------------------- PREDICTION ROW -----------------------------
+
+def make_prediction_row(
+    values,
+    age,
+    bmi,
+    gender,
+    ethnicity,
+    education,
+    feature_columns
+):
+
     row = dict(values)
-    row["PulsePressure"] = values["SystolicBP"] - values["DiastolicBP"]
-    row["TotalCholesterol_HDL_Ratio"] = values["CholesterolTotal"] / max(values["CholesterolHDL"], 1)
-    age_group = pd.cut([age], bins=[59, 69, 79, 89, 100], labels=["60-69", "70-79", "80-89", "90+"], include_lowest=True)[0]
-    bmi_category = pd.cut([bmi], bins=[0, 18.5, 25, 30, np.inf], labels=["Underweight", "Normal", "Overweight", "Obesity"], right=False)[0]
-    row.update({"Gender": gender, "Ethnicity": ethnicity, "EducationLevel": education, "AgeGroup": age_group, "BMICategory": bmi_category})
-    frame = pd.get_dummies(pd.DataFrame([row]), columns=["Gender", "Ethnicity", "EducationLevel", "AgeGroup", "BMICategory"], drop_first=False, dtype=int)
-    return frame.reindex(columns=feature_columns, fill_value=0)
+
+    row["PulsePressure"] = (
+        values["SystolicBP"] - values["DiastolicBP"]
+    )
+
+    row["TotalCholesterol_HDL_Ratio"] = (
+        values["CholesterolTotal"] /
+        max(values["CholesterolHDL"], 1)
+    )
+
+    age_group = pd.cut(
+        [age],
+        bins=[59, 69, 79, 89, 100],
+        labels=["60-69", "70-79", "80-89", "90+"],
+        include_lowest=True
+    )[0]
+
+    bmi_category = pd.cut(
+        [bmi],
+        bins=[0, 18.5, 25, 30, np.inf],
+        labels=["Underweight", "Normal", "Overweight", "Obesity"],
+        right=False
+    )[0]
+
+    row.update({
+        "Gender": gender,
+        "Ethnicity": ethnicity,
+        "EducationLevel": education,
+        "AgeGroup": age_group,
+        "BMICategory": bmi_category
+    })
+
+    frame = pd.get_dummies(
+        pd.DataFrame([row]),
+        columns=[
+            "Gender",
+            "Ethnicity",
+            "EducationLevel",
+            "AgeGroup",
+            "BMICategory"
+        ],
+        drop_first=False,
+        dtype=int
+    )
+
+    return frame.reindex(
+        columns=feature_columns,
+        fill_value=0
+    )
 
 # ----------------------------- SIDEBAR -----------------------------
 with st.sidebar:
