@@ -343,6 +343,47 @@ hr {
         gap: .55rem;
     }
 }
+
+/* ===== STREAMLIT TAB VISIBILITY FIX ===== */
+
+/* All tab labels */
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"] {
+    color: #34465D !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+}
+
+/* Tab text and nested elements */
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"] *,
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"] div,
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"] p {
+    color: #34465D !important;
+    opacity: 1 !important;
+}
+
+/* Selected tab */
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] {
+    color: #0D9488 !important;
+    opacity: 1 !important;
+}
+
+/* Selected tab nested text */
+.stApp div[data-testid="stTabs"] button[data-baseweb="tab"][aria-selected="true"] * {
+    color: #0D9488 !important;
+    opacity: 1 !important;
+}
+
+/* Active tab underline */
+.stApp div[data-testid="stTabs"] [data-baseweb="tab-highlight"] {
+    background-color: #0D9488 !important;
+    height: 3px !important;
+}
+
+/* Tab container background */
+.stApp div[data-testid="stTabs"] [data-baseweb="tab-list"] {
+    background-color: transparent !important;
+}
+
 </style>
 """, unsafe_allow_html=True)
 
